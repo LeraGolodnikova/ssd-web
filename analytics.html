@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Аналитика - SSD Database</title>
+  <link rel="stylesheet" href="css/analytics-style.css" />
+  <link rel="stylesheet" href="css/table.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <img src="images/logo.svg" alt="Logo" class="logo">
+    </div>
+    <div class="header-right">
+      <nav class="nav-tabs">
+        <a href="index.html" class="nav-tab">База данных</a>
+        <a href="analytics.html" class="nav-tab active">Аналитика</a>
+        <a href="firmware.html" class="nav-tab">Прошивки</a>
+        <a href="utilities.html" class="nav-tab">Утилиты</a>
+        <a href="controllers.html" class="nav-tab">Контроллеры</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content analytics-page">
+    <aside class="analytics-filters" id="analyticsFilters">
+      <div class="filters-inner">
+        <div class="filter-header">
+          <h2>Фильтры</h2>
+        </div>
+        <div class="filter-actions static">
+          <button id="analyticsApply" class="apply-btn">Применить</button>
+          <button id="analyticsClear" class="clear-btn">Очистить</button>
+        </div>
+        <div class="filters-list">
+          <div class="filter-group">
+            <div class="filter-header-toggle"><span>Производитель</span><img class="arrow-icon" src="images/arrow-icon.svg" alt=""></div>
+            <div class="filter-options" id="manufacturer-options">
+              
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-header-toggle"><span>Ёмкость</span><img class="arrow-icon" src="images/arrow-icon.svg" alt=""></div>
+            <div class="filter-options" id="capacity-options">
+              <label class="filter-option"><input type="checkbox" value="256"><span class="checkmark"></span> 256 ГБ</label>
+              <label class="filter-option"><input type="checkbox" value="512"><span class="checkmark"></span> 512 ГБ</label>
+              <label class="filter-option"><input type="checkbox" value="1024"><span class="checkmark"></span> 1 ТБ</label>
+              <label class="filter-option"><input type="checkbox" value="2048"><span class="checkmark"></span> 2 ТБ</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-header-toggle"><span>Тип памяти</span><img class="arrow-icon" src="images/arrow-icon.svg" alt=""></div>
+            <div class="filter-options" id="memoryType-options">
+              <label class="filter-option"><input type="checkbox" value="TLC"><span class="checkmark"></span> TLC</label>
+              <label class="filter-option"><input type="checkbox" value="QLC"><span class="checkmark"></span> QLC</label>
+              <label class="filter-option"><input type="checkbox" value="MLC"><span class="checkmark"></span> MLC</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-header-toggle"><span>Техпроцесс</span><img class="arrow-icon" src="images/arrow-icon.svg" alt=""></div>
+            <div class="filter-options" id="techProcess-options">
+              <label class="filter-option"><input type="checkbox" value="0-10"><span class="checkmark"></span> ≤ 10 nm</label>
+              <label class="filter-option"><input type="checkbox" value="11-15"><span class="checkmark"></span> 11-15 nm</label>
+              <label class="filter-option"><input type="checkbox" value="15-20"><span class="checkmark"></span> 15-20 nm</label>
+              <label class="filter-option"><input type="checkbox" value="21-30"><span class="checkmark"></span> 21-30 nm</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-header-toggle"><span>Производитель памяти</span><img class="arrow-icon" src="images/arrow-icon.svg" alt=""></div>
+            <div class="filter-options" id="memoryManufacturer-options">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="analytics-content">
+      <h1>Аналитика по SSD-накопителям</h1>
+      <h2 class="section-title">Распределение устройств по производителям</h2>
+
+      <div class="analytics-stats">
+        <div class="shown-info" id="shownInfo">Показано 0 из 0 записей (0%)</div>
+
+        <div class="chart-row">
+          <canvas id="pieChart" width="450" height="450"></canvas>
+          <div class="legend" id="chartLegend"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

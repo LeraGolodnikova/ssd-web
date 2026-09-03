@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: ssd_db1
+    environment:
+      POSTGRES_DB: ssd
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    image: ssd-web1-backend
+    #build: ./backend
+    container_name: ssd_backend1
+    depends_on:
+      - db
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/scripts:/app/scripts
+      - ./external_data:/data   # 👈 ВОТ КЛЮЧ
+
+
+  frontend:
+    image: nginx:alpine
+    container_name: ssd_frontend1
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+    ports:
+      - "8081:80"
+
+volumes:
+  pgdata:

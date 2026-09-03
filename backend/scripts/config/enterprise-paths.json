@@ -1,0 +1,5 @@
+{
+  "firmware_root": "/data/firmware",
+  "utilities_root": "/data/utilities",
+  "controllers_root": "/data/controllers"
+}

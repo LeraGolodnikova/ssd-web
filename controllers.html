@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контроллеры - SSD Database</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/table.css">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    .tooltip-info {
+      background: #F3F4F6;
+      border-left: 4px solid #430CD8;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      margin-top: 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #374151;
+    }
+    .tooltip-info strong {
+      color: #430CD8;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .search-container {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      width: 300px;
+      background: #F3F4F6;
+      border-radius: 25px;
+      overflow: hidden;
+    }
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input::placeholder {
+      color: #9CA3AF;
+    }
+    .search-btn {
+      background: #D1D5DB;
+      border: none;
+      width: 36px;
+      height: 36px;
+      margin: 4px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-btn:hover {
+      background: #430CD8;
+    }
+    .search-icon {
+      width: 16px;
+      height: 16px;
+    }
+    .import-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+    .file-link {
+      color: #4F46E5;
+      text-decoration: none;
+    }
+    .file-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <img src="images/logo.svg" alt="Logo" class="logo">
+    </div>
+    <div class="header-right">
+      <nav class="nav-tabs">
+        <a href="index.html" class="nav-tab">База данных</a>
+        <a href="analytics.html" class="nav-tab">Аналитика</a>
+        <a href="firmware.html" class="nav-tab">Прошивки</a>
+        <a href="utilities.html" class="nav-tab">Утилиты</a>
+        <a href="controllers.html" class="nav-tab active">Контроллеры</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="tooltip-info">
+      💡 <strong>Как это работает:</strong>
+      Здесь хранятся PDF-файлы с документацией на контроллеры. 
+      Имя файла должно соответствовать производителю контроллера (например, "Samsung.pdf").
+      Кнопка "Импорт даташитов" сканирует папку <strong>controllers</strong> и обновляет/добавляет записи.
+      Также можно добавлять записи вручную.
+    </div>
+
+    <div class="page-header">
+      <h1>Datasheet контроллеров</h1>
+      <div class="search-container">
+        <div class="search-bar">
+          <input type="text" class="search-input" placeholder="Поиск..." id="searchInput">
+          <button class="search-btn" id="searchBtn">
+            <img src="images/search-icon.svg" alt="Search" class="search-icon">
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-info" id="tableInfo"></div>
+    <div class="table-container">
+      <div class="table-wrapper">
+        <div id="loader" class="loader hidden">
+          <div class="spinner"></div>
+          <span>Загрузка данных...</span>
+        </div>
+        <table class="data-table" id="controllersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Производитель</th>
+              <th>Имя файла</th>
+              <th>Путь</th>
+              <th>Дата сканирования</th>
+              <th>Действия</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="import-buttons">
+      <button id="importControllersBtn" class="clear-btn">Импорт даташитов</button>
+      <button id="openAddModalBtn" class="apply-btn">Добавить даташит</button>
+    </div>
+  </main>
+
+  <!-- Модальное окно для добавления -->
+  <div id="editModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <h3 id="modalTitle">Добавить даташит</h3>
+        <button id="closeModalBtn" class="modal-close" aria-label="Закрыть">✕</button>
+      </header>
+      <form id="editForm" class="modal-form">
+        <div class="form-grid">
+          <label>Производитель контроллера <input name="manufacturer" required></label>
+          <label>Имя файла <input name="file_name" placeholder="например, Samsung.pdf"></label>
+          <label>Путь <input name="relative_path" placeholder="относительный путь к файлу"></label>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="apply-btn">Сохранить</button>
+          <button type="button" id="cancelModalBtn" class="clear-btn">Отмена</button>
+        </div>
+        <div id="formError" class="form-error"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/controllers-crud.js"></script>
+</body>
+</html>

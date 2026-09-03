@@ -1,0 +1,72 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Commissioner', sans-serif;
+    background: white;
+    color: #1E293B;
+    overflow-x: hidden;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 3px solid #430CD8;
+    background: white;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 80px;
+}
+
+.nav-tab {
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    color: #6B7280;
+    transition: .3s;
+}
+
+.nav-tab.active,
+.nav-tab:hover {
+    color: #430CD8;
+}
+
+
+.container {
+  padding: 24px;
+}
+
+.page-description {
+  margin-bottom: 16px;
+  color: #555;
+}
+
+.firmware-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+
+
+.status-yes {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.status-no {
+  color: #e53935;
+  font-weight: bold;
+}
+
+.utility-info {
+  cursor: help;
+  color: #1976d2;
+}
